@@ -1,0 +1,152 @@
+#root,
+html,
+body {
+  padding: 0;
+  margin: 0;
+  height: 100%;
+  width: 100%;
+  font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: #f5f4ef;
+}
+
+/* App layout */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+/* Header */
+.app-header {
+  background: linear-gradient(135deg, #1b4332, #2d6a4f);
+  color: #fff;
+  padding: 0 20px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  z-index: 10;
+}
+
+.app-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.app-header-logo {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: block;
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 5px;
+  padding: 3px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.chat-area arcgis-assistant {
+  --calcite-color-brand: #2d6a4f;
+  --calcite-color-brand-hover: #24563f;
+  --calcite-color-brand-press: #1b4332;
+  --calcite-color-brand-focus: #2d6a4f;
+  --calcite-color-focus: #74c69d;
+  --calcite-color-text-link: #2d6a4f;
+  --calcite-color-text-link-hover: #24563f;
+}
+
+/* Main content (shared) */
+.main-content {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  display: flex;
+  transition: all 0.4s ease;
+}
+
+/* =============================================
+   LANDING MODE — map fullscreen + faded,
+   chat centered & floating over it
+   ============================================= */
+.landing-mode {
+  flex-direction: column;
+}
+
+.landing-mode .map-area {
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  z-index: 0;
+  transition: opacity 0.4s ease;
+}
+
+.landing-mode .map-area arcgis-map {
+  width: 100%;
+  height: 100%;
+}
+
+.landing-mode .chat-area {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  pointer-events: none;
+}
+
+.landing-mode .chat-area arcgis-assistant {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 680px;
+  height: 520px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+  background: #fff;
+}
+
+/* =============================================
+   ACTIVE MODE — map 70% left, chat 30% right
+   ============================================= */
+.active-mode {
+  flex-direction: row;
+}
+
+.active-mode .map-area {
+  width: 70%;
+  flex-shrink: 0;
+  position: relative;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+.active-mode .map-area arcgis-map {
+  width: 100%;
+  height: 100%;
+}
+
+.active-mode .chat-area {
+  width: 30%;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border-left: 2px solid #2d6a4f;
+  background: #f5f4ef;
+}
+
+.active-mode .chat-area arcgis-assistant {
+  flex: 1;
+  height: 100%;
+}
